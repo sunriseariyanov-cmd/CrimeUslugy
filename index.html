@@ -1,1 +1,891 @@
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КраймУслуги — RPM West</title>
+<style>
+:root {
+    --blue: #102f57;
+    --blue2: #194879;
+    --light: #edf3f9;
+    --bg: #f2f5f8;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body {
+    background: var(--bg);
+    color: #17212b;
+}
+button, input, textarea {
+    font: inherit;
+}
+button { cursor: pointer; }
+header {
+    min-height: 76px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 6%;
+    box-shadow: 0 2px 10px #00000012;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    color: var(--blue);
+}
+.brand strong {
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+.brand span {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-top: 5px;
+}
+.brand-name {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--blue);
+}
+.profile-button {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--light);
+    color: var(--blue);
+    font-weight: bold;
+}
+.header-avatar, .profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--blue);
+    color: white;
+    font-weight: bold;
+}
+.header-avatar {
+    width: 36px;
+    height: 36px;
+}
+#loginPage {
+    min-height: calc(100vh - 76px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+.login-card {
+    width: 100%;
+    max-width: 470px;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 35px #0000000d;
+}
+h1, h2, h3 { color: var(--blue); }
+.login-card h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+.login-card > p {
+    color: #68737d;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+label {
+    display: block;
+    margin: 13px 0 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+input, textarea {
+    width: 100%;
+    display: block;
+    padding: 14px;
+    border: 1px solid #d5dce3;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    color: #17212b;
+    font-size: 16px;
+    user-select: text;
+    -webkit-user-select: text;
+    caret-color: var(--blue);
+}
+input:focus, textarea:focus {
+    border-color: var(--blue2);
+    box-shadow: 0 0 0 3px #1948791a;
+}
+textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.5;
+}
+.primary {
+    padding: 13px 19px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--blue);
+    color: white;
+    font-weight: bold;
+}
+.primary:hover { background: var(--blue2); }
+.login-button {
+    width: 100%;
+    margin-top: 20px;
+}
+.notice {
+    margin-top: 17px;
+    padding: 13px;
+    border-radius: 9px;
+    background: #edf6ff;
+    color: #49677e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+#mainPage { display: none; }
+.container {
+    width: 88%;
+    max-width: 1280px;
+    margin: 30px auto;
+}
+.welcome, .content {
+    background: white;
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: 0 4px 18px #00000008;
+}
+.welcome { margin-bottom: 20px; }
+.welcome h1 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+.welcome p, .section p {
+    color: #68737d;
+    line-height: 1.7;
+}
+.tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 9px;
+    margin-bottom: 17px;
+}
+.tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    border: 1px solid #dce5ef;
+    border-radius: 9px;
+    padding: 13px 16px;
+    background: white;
+    color: var(--blue);
+    font-weight: bold;
+}
+.tab:hover { background: var(--light); }
+.tab.active {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+}
+.content { min-height: 430px; }
+.section { display: none; }
+.section.active { display: block; }
+.section h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+.info-card {
+    border: 1px solid #e1e6eb;
+    border-radius: 12px;
+    padding: 20px;
+    background: #fafcfe;
+}
+.info-card h3 {
+    margin-bottom: 9px;
+    font-size: 17px;
+}
+.info-card p {
+    color: #53606b;
+    font-size: 14px;
+}
+.announcement {
+    padding: 24px;
+    border: 1px solid #dbeaf6;
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+    background: #f7fbff;
+    color: var(--blue);
+    font-size: 18px;
+    line-height: 1.7;
+}
+.rules-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+.rule-button {
+    width: 100%;
+    text-align: left;
+    padding: 15px;
+    border: 1px solid #dce4ec;
+    border-radius: 9px;
+    background: #fafcfe;
+    color: var(--blue);
+    font-weight: bold;
+}
+.rule-button.active {
+    background: var(--blue);
+    color: white;
+}
+.rule-content {
+    display: none;
+    padding: 20px;
+    margin-top: 10px;
+    border: 1px solid #e3e8ed;
+    border-radius: 10px;
+    background: #f7f9fb;
+}
+.rule-content.active { display: block; }
+.rule-content p {
+    color: #394650;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+.table-wrap { overflow-x: auto; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 400px;
+    margin-top: 15px;
+}
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5e9ed;
+}
+th {
+    background: #f0f4f8;
+    color: var(--blue);
+}
+.cover-section { margin-bottom: 28px; }
+.cover-section h3 {
+    font-size: 20px;
+    margin-bottom: 13px;
+}
+.cover-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+}
+.cover-list li {
+    padding: 12px 15px;
+    background: #f8fafc;
+    border: 1px solid #e3e8ed;
+    border-radius: 8px;
+}
+.profile-card {
+    max-width: 760px;
+    margin: auto;
+    text-align: center;
+    background: #fafcfe;
+    border: 1px solid #e1e6eb;
+    border-radius: 16px;
+    padding: 32px;
+}
+.profile-avatar {
+    width: 95px;
+    height: 95px;
+    margin: 0 auto 18px;
+    font-size: 32px;
+}
+.profile-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--blue);
+    overflow-wrap: anywhere;
+}
+.online {
+    margin-top: 17px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+.online-dot {
+    width: 9px;
+    height: 9px;
+    background: #25b84a;
+    border-radius: 50%;
+}
+.status {
+    margin-top: 8px;
+    color: #737d85;
+    font-size: 14px;
+}
+.logout {
+    margin-top: 25px;
+    background: #edf1f4;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    color: #333;
+}
+.warehouse {
+    text-align: center;
+    padding: 45px 10px;
+}
+.warehouse-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #59646d;
+    margin-bottom: 28px;
+}
+.warehouse-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #e3e7ea;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+.warehouse-info {
+    font-size: 18px;
+    font-weight: bold;
+    color: #535f68;
+    line-height: 2;
+}
+.admin-box {
+    max-width: 850px;
+    margin: auto;
+    border: 1px solid #e0e6ec;
+    border-radius: 13px;
+    padding: 24px;
+}
+.admin-box h3 { margin: 22px 0 10px; }
+.admin-box input, .admin-box textarea { margin-bottom: 12px; }
+.admin-box button { margin-top: 10px; }
+.admin-message {
+    color: #218347;
+    margin-top: 12px;
+    font-weight: bold;
+}
+.admin-note {
+    margin-top: 12px;
+    color: #68737d;
+    font-size: 13px;
+    line-height: 1.5;
+}
+footer {
+    text-align: center;
+    color: #87919a;
+    font-size: 13px;
+    padding: 30px 15px 40px;
+}
+@media(max-width:700px) {
+    header { padding: 10px 15px; }
+    .brand strong { font-size: 20px; }
+    .brand-name { font-size: 18px; }
+    .container { width: 94%; margin: 20px auto; }
+    .welcome, .content { padding: 21px; }
+    .welcome h1 { font-size: 24px; }
+    .login-card { padding: 25px; }
+    .profile-name { font-size: 19px; }
+    .warehouse-title { font-size: 27px; }
+    .warehouse-info { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">
+        <div class="brand">
+            <strong>RPM</strong>
+            <span>WEST</span>
+        </div>
+        <div class="brand-name">КраймУслуги</div>
+    </div>
+    <button class="profile-button" id="profileButton" onclick="openProfile()">
+        <div class="header-avatar" id="headerAvatar">?</div>
+        <span>Профиль</span>
+    </button>
+</header>
+<div id="loginPage">
+    <div class="login-card">
+        <h1>Вход в КраймУслуги</h1>
+        <p>Введите данные своего игрового персонажа, чтобы открыть портал.</p>
+        <form id="loginForm">
+            <label for="rpName">РП Имя и Фамилия</label>
+            <input id="rpName" type="text"
+                placeholder="Например: Иван Иванов"
+                autocomplete="off" autocapitalize="off"
+                spellcheck="false" required>
+            <label for="serverNick">Ник с сервера</label>
+            <input id="serverNick" type="text"
+                placeholder="Например: Ivan_Ivanov"
+                autocomplete="off" autocapitalize="off"
+                spellcheck="false" required>
+            <button type="submit" class="primary login-button">Войти</button>
+        </form>
+        <div class="notice">
+            Используйте данные своего игрового персонажа.
+        </div>
+    </div>
+</div>
+<div id="mainPage">
+<main class="container">
+    <div class="welcome">
+        <h1>Добро пожаловать!</h1>
+        <p>Информационный портал криминального направления RPM West.</p>
+    </div>
+    <nav class="tabs">
+        <button class="tab active" onclick="openTab('announcements',this)">Объявления</button>
+        <button class="tab" onclick="openTab('rules',this)">Правила криминала</button>
+        <button class="tab" onclick="openTab('reports',this)">Как выполнить отчёт</button>
+        <button class="tab" onclick="openTab('rp',this)">РП отыгровки</button>
+        <button class="tab" onclick="openTab('cover',this)">Прикрытие</button>
+        <button class="tab" onclick="openTab('prices',this)">Цены</button>
+        <button class="tab" onclick="openTab('warehouse',this)">Склад банды</button>
+        <button class="tab" onclick="openTab('staff',this)">Стафф</button>
+        <button class="tab" onclick="openTab('profile',this)">Профиль</button>
+        <button class="tab" onclick="openTab('admin',this)">Админ-панель</button>
+    </nav>
+    <section class="content">
+        <div class="section active" id="announcements">
+            <h2>Объявления</h2>
+            <div class="announcement" id="announcementText">
+                Нынешний Главарь банды The Crips - Bax заканчивает свой срок,
+                интересно кто же будет новым лидером банды?
+            </div>
+        </div>
+        <div class="section" id="rules">
+            <h2>Правила криминала</h2>
+            <p>Нажмите на название правила, чтобы открыть его содержимое.</p>
+            <div class="rules-menu">
+                <button class="rule-button" onclick="toggleRule('rule1',this)">
+                    Правила криминала — открыть список
+                </button>
+                <div class="rule-content" id="rule1">
+                    <p><strong>Правила криминального направления</strong></p>
+                    <p>1. Соблюдайте правила сервера и правила ролевой игры.</p>
+                    <p>2. Уважайте других игроков и участников организаций.</p>
+                    <p>3. Соблюдайте установленную иерархию организации.</p>
+                    <p>4. Не используйте информацию, полученную вне игрового процесса, в RP-ситуациях.</p>
+                    <p>5. Не нарушайте правила взаимодействия между организациями.</p>
+                    <p>6. Соблюдайте указания администрации сервера.</p>
+                    <p>7. За нарушения могут применяться игровые санкции согласно правилам сервера.</p>
+                    <p>Полный официальный перечень правил можно добавить через админ-панель.</p>
+                </div>
+            </div>
+        </div>
+        <div class="section" id="reports">
+            <h2>Как выполнить отчёт</h2>
+            <div class="card-grid">
+                <div class="info-card">
+                    <h3>Шаг 1</h3>
+                    <p>Ознакомьтесь с требованиями к отчёту.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Шаг 2</h3>
+                    <p>Выполните игровое задание.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Шаг 3</h3>
+                    <p>Подготовьте скриншоты и необходимые материалы.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Шаг 4</h3>
+                    <p>Оформите отчёт и отправьте ответственному лицу.</p>
+                </div>
+            </div>
+        </div>
+        <div class="section" id="rp">
+            <h2>РП отыгровки</h2>
+            <div class="info-card">
+                <h3>Шаблоны РП</h3>
+                <p>Здесь размещаются шаблоны и примеры ролевых отыгровок сервера.</p>
+            </div>
+        </div>
+        <div class="section" id="cover">
+            <h2>Похоронное бюро "Heaven"</h2>
+            <div class="cover-section">
+                <h3>Ранги и должности</h3>
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Ранг</th><th>Должность</th></tr>
+                        <tr><td>Подручный</td><td>Младший консультант</td></tr>
+                        <tr><td>Рэкетир</td><td>Помощник продавца</td></tr>
+                        <tr><td>Рецидивист</td><td>Продавец</td></tr>
+                        <tr><td>Бандит</td><td>Менеджер</td></tr>
+                        <tr><td>Блатной</td><td>Управляющий</td></tr>
+                        <tr><td>Смотрящий</td><td>Директор бюро</td></tr>
+                        <tr><td>Авторитет</td><td>Владелец фирмы</td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="cover-section">
+                <h3>Нелегал</h3>
+                <ul class="cover-list">
+                    <li>Травка — 100$ за грамм</li>
+                    <li>Мефедрон — 150$ за грамм</li>
+                    <li>Кокаин — 200$ за грамм</li>
+                </ul>
+            </div>
+            <div class="cover-section">
+                <h3>Патроны</h3>
+                <ul class="cover-list">
+                    <li>Пистолетные патроны</li>
+                    <li>Автоматные патроны</li>
+                    <li>Дробовые патроны</li>
+                </ul>
+            </div>
+            <div class="cover-section">
+                <h3>Дополнительно</h3>
+                <ul class="cover-list">
+                    <li>Дополнительная информация организации</li>
+                </ul>
+            </div>
+            <div class="cover-section">
+                <h3>Жаргон</h3>
+                <ul class="cover-list">
+                    <li>Информация о внутриигровом жаргоне</li>
+                </ul>
+            </div>
+        </div>
+        <div class="section" id="prices">
+            <h2>Цены</h2>
+            <div class="table-wrap">
+                <table id="priceTable">
+                    <thead>
+                        <tr><th>Наименование</th><th>Цена</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Игровой товар №1</td><td>Уточняется</td></tr>
+                        <tr><td>Игровой товар №2</td><td>Уточняется</td></tr>
+                        <tr><td>Игровой товар №3</td><td>Уточняется</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top:15px">Знак X означает полный обвес.</p>
+        </div>
+        <div class="section" id="warehouse">
+            <h2>Склад банды</h2>
+            <div class="warehouse">
+                <div class="warehouse-title">НЕТ ИНФОРМАЦИИ</div>
+                <div class="warehouse-circle">🔫</div>
+                <div class="warehouse-info" id="warehouseInfo">
+                    Оружия: 0<br>
+                    Бронежилетов: 0<br>
+                    Масок: 0
+                </div>
+            </div>
+        </div>
+        <div class="section" id="staff">
+            <h2>Стафф</h2>
+            <div class="card-grid">
+                <div class="info-card">
+                    <h3>Администрация</h3>
+                    <p>Раздел информации об администрации сервера.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Руководство</h3>
+                    <p>Информация о руководящем составе.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Связь</h3>
+                    <p>Контакты ответственных лиц можно добавить сюда.</p>
+                </div>
+            </div>
+        </div>
+        <div class="section" id="profile">
+            <h2>Мой профиль</h2>
+            <div class="profile-card">
+                <div class="profile-avatar" id="profileAvatar">?</div>
+                <div class="profile-name" id="profileName">Игрок</div>
+                <div class="online">
+                    <span class="online-dot"></span>
+                    <span>В сети</span>
+                </div>
+                <div class="status">Обычный пользователь</div>
+                <button class="logout" onclick="logout()">Выйти из аккаунта</button>
+            </div>
+        </div>
+        <div class="section" id="admin">
+            <h2>Админ-панель</h2>
+            <div class="admin-box" id="adminLogin">
+                <h3>Вход администратора</h3>
+                <p>Введите демонстрационный пароль администратора.</p>
+                <label for="adminPassword">Пароль</label>
+                <input type="password" id="adminPassword" placeholder="Пароль администратора">
+                <button class="primary" onclick="adminEnter()">Войти в админ-панель</button>
+                <p class="admin-note">
+                    Внимание: пароль в этом демонстрационном HTML не обеспечивает настоящую защиту.
+                    Не используйте его для защиты реального сайта.
+                </p>
+                <p id="adminError" style="color:#b83232;margin-top:10px"></p>
+            </div>
+            <div class="admin-box" id="adminPanel">
+                <h3>Изменить объявление</h3>
+                <textarea id="editAnnouncement"></textarea>
+                <button class="primary" onclick="saveAnnouncement()">Сохранить объявление</button>
+                <h3>Изменить склад</h3>
+                <label for="editWeapons">Оружия</label>
+                <input id="editWeapons" type="number" min="0">
+                <label for="editArmor">Бронежилетов</label>
+                <input id="editArmor" type="number" min="0">
+                <label for="editMasks">Масок</label>
+                <input id="editMasks" type="number" min="0">
+                <button class="primary" onclick="saveWarehouse()">Сохранить склад</button>
+                <h3>Добавить позицию в прайс</h3>
+                <label for="newPriceName">Название</label>
+                <input id="newPriceName" type="text" placeholder="Название позиции">
+                <label for="newPriceValue">Цена</label>
+                <input id="newPriceValue" type="text" placeholder="Например: 10 000$">
+                <button class="primary" onclick="addPrice()">Добавить в прайс</button>
+                <h3>Очистить локальные изменения</h3>
+                <button class="danger" onclick="resetChanges()">Сбросить изменения</button>
+                <p class="admin-note">
+                    Изменения сохраняются только в браузере, где вы их внесли.
+                    Для общей админ-панели, доступной всем посетителям, потребуется сервер и база данных.
+                </p>
+                <p class="admin-message" id="adminMessage"></p>
+            </div>
+        </div>
+    </section>
+</main>
+</div>
+<footer>
+    RPM West · КраймУслуги<br>
+    By PriceAdr · Все права защищены
+</footer>
+<script>
+const ADMIN_PASSWORD = "12345"; // Замени на свой демонстрационный пароль
+const $ = id => document.getElementById(id);
+function getStored(key, fallback) {
+    try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : value;
+    } catch {
+        return fallback;
+    }
+}
+function setStored(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch {
+        alert("Не удалось сохранить данные в браузере.");
+    }
+}
+// ВХОД
+$("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const rpName = $("rpName").value.trim();
+    const serverNick = $("serverNick").value.trim();
+    if (!rpName || !serverNick) return;
+    setStored("rpName", rpName);
+    setStored("serverNick", serverNick);
+    showMainPage();
+});
+function showMainPage() {
+    const rpName = getStored("rpName", "");
+    const serverNick = getStored("serverNick", "");
+    if (!rpName || !serverNick) return;
+    $("loginPage").style.display = "none";
+    $("mainPage").style.display = "block";
+    $("profileButton").style.display = "flex";
+    $("headerAvatar").textContent = rpName.charAt(0).toUpperCase();
+    $("profileAvatar").textContent = rpName.charAt(0).toUpperCase();
+    $("profileName").textContent = rpName + " | " + serverNick;
+    loadSavedContent();
+}
+function logout() {
+    localStorage.removeItem("rpName");
+    localStorage.removeItem("serverNick");
+    $("mainPage").style.display = "none";
+    $("loginPage").style.display = "flex";
+    $("profileButton").style.display = "none";
+    $("loginForm").reset();
+}
+// ВКЛАДКИ
+function openTab(tabId, button) {
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+    document.querySelectorAll(".tab").forEach(tab => {
+        tab.classList.remove("active");
+    });
+    $(tabId).classList.add("active");
+    if (button) button.classList.add("active");
+}
+function openProfile() {
+    const button = [...document.querySelectorAll(".tab")]
+        .find(tab => tab.textContent.trim() === "Профиль");
+    openTab("profile", button);
+}
+// ПРАВИЛА
+function toggleRule(ruleId, button) {
+    const content = $(ruleId);
+    const isOpen = content.classList.contains("active");
+    content.classList.toggle("active", !isOpen);
+    button.classList.toggle("active", !isOpen);
+}
+// АДМИН-ПАНЕЛЬ
+function adminEnter() {
+    if ($("adminPassword").value === ADMIN_PASSWORD) {
+        $("adminLogin").style.display = "none";
+        $("adminPanel").style.display = "block";
+        fillAdminFields();
+        $("adminError").textContent = "";
+    } else {
+        $("adminError").textContent = "Неверный пароль.";
+    }
+}
+function fillAdminFields() {
+    $("editAnnouncement").value = getStored(
+        "announcement",
+        "Нынешний Главарь банды The Crips - Bax заканчивает свой срок, интересно кто же будет новым лидером банды?"
+    );
+    $("editWeapons").value = getStored("weapons", "0");
+    $("editArmor").value = getStored("armor", "0");
+    $("editMasks").value = getStored("masks", "0");
+}
+function saveAnnouncement() {
+    const value = $("editAnnouncement").value.trim();
+    if (!value) return;
+    setStored("announcement", value);
+    $("announcementText").textContent = value;
+    showAdminMessage("Объявление сохранено.");
+}
+function saveWarehouse() {
+    const weapons = Math.max(0, Number($("editWeapons").value) || 0);
+    const armor = Math.max(0, Number($("editArmor").value) || 0);
+    const masks = Math.max(0, Number($("editMasks").value) || 0);
+    setStored("weapons", weapons);
+    setStored("armor", armor);
+    setStored("masks", masks);
+    renderWarehouse();
+    showAdminMessage("Склад обновлён.");
+}
+function renderWarehouse() {
+    const weapons = getStored("weapons", "0");
+    const armor = getStored("armor", "0");
+    const masks = getStored("masks", "0");
+    $("warehouseInfo").innerHTML =
+        "Оружия: " + escapeHTML(weapons) + "<br>" +
+        "Бронежилетов: " + escapeHTML(armor) + "<br>" +
+        "Масок: " + escapeHTML(masks);
+}
+function addPrice() {
+    const name = $("newPriceName").value.trim();
+    const price = $("newPriceValue").value.trim();
+    if (!name || !price) {
+        showAdminMessage("Заполни название и цену.");
+        return;
+    }
+    let prices = [];
+    try {
+        prices = JSON.parse(getStored("prices", "[]"));
+        if (!Array.isArray(prices)) prices = [];
+    } catch {
+        prices = [];
+    }
+    prices.push({name, price});
+    setStored("prices", JSON.stringify(prices));
+    renderPrices();
+    $("newPriceName").value = "";
+    $("newPriceValue").value = "";
+    showAdminMessage("Позиция добавлена.");
+}
+function renderPrices() {
+    let prices = [];
+    try {
+        prices = JSON.parse(getStored("prices", "[]"));
+        if (!Array.isArray(prices)) prices = [];
+    } catch {
+        prices = [];
+    }
+    const tbody = $("priceTable").querySelector("tbody");
+    tbody.innerHTML = "";
+    if (prices.length === 0) {
+        const row = tbody.insertRow();
+        row.insertCell().textContent = "Позиции пока не добавлены";
+        row.insertCell().textContent = "—";
+        return;
+    }
+    prices.forEach(item => {
+        const row = tbody.insertRow();
+        row.insertCell().textContent = item.name;
+        row.insertCell().textContent = item.price;
+    });
+}
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+function showAdminMessage(message) {
+    $("adminMessage").textContent = message;
+}
+function resetChanges() {
+    if (!confirm("Сбросить локальные изменения сайта?")) return;
+    [
+        "announcement", "weapons", "armor",
+        "masks", "prices"
+    ].forEach(key => localStorage.removeItem(key));
+    loadSavedContent();
+    fillAdminFields();
+    showAdminMessage("Изменения сброшены.");
+}
+function loadSavedContent() {
+    const announcement = getStored("announcement", "");
+    if (announcement) $("announcementText").textContent = announcement;
+    renderWarehouse();
+    renderPrices();
+}
+// АВТОВХОД
+window.addEventListener("load", function() {
+    if (getStored("rpName", "") && getStored("serverNick", "")) {
+        showMainPage();
+    }
+});
+// Исправление фокуса полей: можно сразу печатать после нажатия.
+document.addEventListener("click", function(event) {
+    if (event.target.matches("input, textarea")) {
+        event.target.focus();
+    }
+});
+</script>
+</body>
+</html>

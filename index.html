@@ -9,6 +9,7 @@
     --blue: #12345b;
     --blue-dark: #0d2947;
     --blue-light: #edf3f9;
+    --green: #1f9d55;
 }
 * {
     box-sizing: border-box;
@@ -34,7 +35,6 @@ header {
     top: 0;
     z-index: 20;
 }
-/* ЛОГОТИП */
 .logo {
     display: flex;
     align-items: center;
@@ -45,13 +45,12 @@ header {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    line-height: 0.9;
+    line-height: .9;
     color: var(--blue);
 }
 .logo-rpm .rpm {
     font-size: 19px;
     font-weight: 900;
-    letter-spacing: 0;
 }
 .logo-rpm .west {
     font-size: 10px;
@@ -69,469 +68,386 @@ header {
     opacity: .7;
     font-weight: 500;
 }
-/* ================= HEADER PROFILE ================= */
+/* ================= PROFILE BUTTON ================= */
 .profile-button {
     border: 0;
-    background: var(--blue-light);
-    color: var(--blue);
-    padding: 7px 12px;
-    border-radius: 9px;
-    cursor: pointer;
-    display: none;
+    background: transparent;
+    display: flex;
     align-items: center;
     gap: 10px;
+    color: var(--blue);
+    font-size: 15px;
     font-weight: 700;
-    -webkit-tap-highlight-color: transparent;
-}
-.profile-button:hover {
-    background: #dfe9f3;
+    cursor: pointer;
 }
 .header-avatar {
-    width: 34px;
-    height: 34px;
-    background: var(--blue);
-    color: white;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: bold;
+    font-weight: 800;
 }
 /* ================= LOGIN ================= */
-#loginPage {
+.login-screen {
     min-height: calc(100vh - 72px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 30px 15px;
+    padding: 30px 20px;
 }
 .login-card {
     width: 100%;
-    max-width: 470px;
-    background: white;
-    border-radius: 17px;
-    padding: 38px;
-    box-shadow: 0 10px 40px rgba(0,0,0,.08);
+    max-width: 420px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 35px;
+    box-shadow: 0 8px 30px rgba(18,52,91,.12);
 }
 .login-card h1 {
-    font-size: 29px;
     color: var(--blue);
     margin-bottom: 10px;
 }
-.login-card > p {
-    color: #68737d;
-    line-height: 1.6;
-    margin-bottom: 28px;
+.login-card p {
+    color: #65717d;
+    margin-bottom: 25px;
 }
-label {
+.input-group {
+    margin-bottom: 16px;
+}
+.input-group label {
     display: block;
-    font-size: 14px;
-    font-weight: 700;
     margin-bottom: 7px;
-    color: #25313b;
+    font-size: 13px;
+    font-weight: 700;
+    color: #344250;
 }
-input {
+.input-group input {
     width: 100%;
-    display: block;
-    padding: 14px;
-    border: 1px solid #d5dce3;
-    border-radius: 9px;
+    padding: 13px;
+    border: 1px solid #d7dee6;
+    border-radius: 8px;
     outline: none;
-    font-size: 16px;
-    margin-bottom: 18px;
-    background: white;
-    color: #17212b;
-    cursor: text;
-    caret-color: var(--blue);
-    user-select: text;
-    -webkit-user-select: text;
-    touch-action: manipulation;
-    -webkit-appearance: none;
+    font-size: 14px;
 }
-input:focus {
+.input-group input:focus {
     border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(18,52,91,.12);
 }
-input::placeholder {
-    color: #9aa5ae;
-}
-.login-button {
+.login-btn {
     width: 100%;
-    padding: 15px;
     border: 0;
-    border-radius: 9px;
     background: var(--blue);
-    color: white;
-    font-size: 16px;
+    color: #fff;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+    transition: .2s;
 }
-.login-button:hover {
+.login-btn:hover {
     background: var(--blue-dark);
 }
-.notice {
-    margin-top: 18px;
-    padding: 13px;
-    background: var(--blue-light);
-    border-radius: 9px;
-    color: #4c6578;
+.login-error {
+    color: #d32f2f;
     font-size: 13px;
-    line-height: 1.5;
+    margin-top: 12px;
+    display: none;
 }
 /* ================= MAIN ================= */
-#mainPage {
+.main {
     display: none;
-}
-.container {
-    width: 88%;
-    max-width: 1280px;
-    margin: 32px auto;
-}
-.welcome {
-    background: white;
-    border-radius: 16px;
-    padding: 30px;
-    margin-bottom: 22px;
-    box-shadow: 0 4px 18px rgba(0,0,0,.05);
-}
-.welcome h1 {
-    font-size: 30px;
-    margin-bottom: 8px;
-    color: var(--blue);
-}
-.welcome p {
-    color: #68737d;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 28px 20px 50px;
 }
 /* ================= NAVIGATION ================= */
-.tabs {
+.navigation {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.07);
     display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    margin-bottom: 18px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+    overflow: hidden;
 }
-.tab {
-    border: 1px solid #dce5ee;
-    white-space: nowrap;
-    background: white;
-    color: var(--blue);
-    padding: 13px 17px;
-    border-radius: 9px;
+.nav-btn {
+    border: 0;
+    background: #fff;
+    color: #4c5966;
+    padding: 15px 18px;
     cursor: pointer;
+    font-size: 13px;
     font-weight: 700;
-    box-shadow: 0 2px 9px rgba(0,0,0,.04);
-    -webkit-tap-highlight-color: transparent;
+    border-bottom: 3px solid transparent;
 }
-.tab:hover {
-    color: var(--blue-dark);
-    border-color: var(--blue);
+.nav-btn:hover {
+    color: var(--blue);
+    background: #f8fafc;
 }
-.tab.active {
-    background: var(--blue);
-    color: white;
-    border-color: var(--blue);
+.nav-btn.active {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
 }
 /* ================= CONTENT ================= */
-.content {
-    background: white;
-    border-radius: 16px;
-    padding: 32px;
-    min-height: 470px;
-    box-shadow: 0 4px 18px rgba(0,0,0,.05);
-}
-.section {
+.content-section {
     display: none;
 }
-.section.active {
+.content-section.active {
     display: block;
 }
-.section h2 {
-    font-size: 26px;
-    margin-bottom: 20px;
+.page-title {
+    font-size: 28px;
     color: var(--blue);
+    margin-bottom: 8px;
 }
-.section p {
-    color: #53606b;
-    line-height: 1.7;
+.page-subtitle {
+    color: #687581;
+    margin-bottom: 25px;
 }
-/* ================= CARDS ================= */
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 15px;
-    margin-top: 20px;
-}
-.info-card {
-    border: 1px solid #e1e6eb;
+.card {
+    background: #fff;
     border-radius: 12px;
-    padding: 20px;
-    background: #fafcfe;
+    padding: 24px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.07);
+    margin-bottom: 20px;
 }
-.info-card h3 {
-    font-size: 17px;
-    margin-bottom: 9px;
+.card h2 {
     color: var(--blue);
+    font-size: 20px;
+    margin-bottom: 15px;
 }
-.info-card p {
-    font-size: 14px;
+.card h3 {
+    color: var(--blue);
+    font-size: 17px;
+    margin: 20px 0 10px;
+}
+.card p {
+    line-height: 1.7;
+    color: #384651;
 }
 /* ================= ANNOUNCEMENT ================= */
 .announcement {
-    background: #f7fbff;
-    border: 1px solid #dbeaf6;
-    border-left: 5px solid var(--blue);
-    border-radius: 10px;
-    padding: 23px;
-    font-size: 17px;
+    border-left: 4px solid var(--blue);
+    background: var(--blue-light);
+    padding: 18px 20px;
+    border-radius: 8px;
     line-height: 1.7;
 }
 /* ================= RULES ================= */
 .rules-menu {
     display: flex;
-    flex-direction: column;
-    gap: 9px;
-    max-width: 900px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
 }
-.rule-button {
-    width: 100%;
-    border: 1px solid #e0e6eb;
-    background: #fafcfe;
-    border-radius: 10px;
-    padding: 16px 18px;
-    text-align: left;
+.rule-btn {
+    border: 1px solid #d7dee6;
+    background: #fff;
+    color: #4c5966;
+    padding: 10px 14px;
+    border-radius: 7px;
     cursor: pointer;
-    font-size: 15px;
     font-weight: 700;
-    color: var(--blue);
-    transition: .15s;
-    -webkit-tap-highlight-color: transparent;
+    font-size: 13px;
 }
-.rule-button:hover {
-    border-color: var(--blue);
-    color: var(--blue);
-}
-.rule-button.active {
+.rule-btn.active {
     background: var(--blue);
-    color: white;
+    color: #fff;
+    border-color: var(--blue);
 }
-.rule-content {
+.rule-block {
     display: none;
-    margin-top: 15px;
-    padding: 25px;
-    border-radius: 12px;
-    background: #f7f9fb;
-    border: 1px solid #e3e8ed;
 }
-.rule-content.active {
+.rule-block.active {
     display: block;
 }
-.rule-content p {
-    color: #394650;
-    line-height: 1.75;
-    margin-bottom: 15px;
+.rule-block ol {
+    padding-left: 25px;
 }
-.rule-content strong {
+.rule-block li {
+    margin-bottom: 12px;
+    line-height: 1.65;
+    color: #384651;
+}
+.rule-block strong {
     color: #17212b;
 }
 /* ================= RP ================= */
 .rp-box {
-    background: #f8fafc;
-    border: 1px solid #e2e7ec;
-    border-radius: 12px;
+    background: #101820;
+    color: #e8eef3;
+    border-radius: 10px;
     padding: 20px;
-    margin-bottom: 15px;
+    margin-top: 15px;
 }
-.rp-box h3 {
-    color: var(--blue);
-    margin-bottom: 10px;
+.rp-line {
+    margin-bottom: 12px;
+    line-height: 1.7;
 }
-.rp-text {
-    white-space: pre-line;
+.rp-line:last-child {
+    margin-bottom: 0;
 }
-/* ================= TABLE ================= */
-.table-wrap {
+.rp-command {
+    color: #76b7ff;
+}
+.rp-do {
+    color: #a5e8a5;
+}
+/* ================= PRICE ================= */
+.price-table-wrap {
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
 }
-table {
+.price-table {
     width: 100%;
-    min-width: 600px;
     border-collapse: collapse;
+    min-width: 650px;
 }
-th,
-td {
-    padding: 14px;
+.price-table th,
+.price-table td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #e3e8ed;
     text-align: left;
-    border-bottom: 1px solid #e3e7eb;
 }
-th {
-    background: #f4f7fa;
-    color: var(--blue);
+.price-table th {
+    background: var(--blue);
+    color: #fff;
+}
+.price-table tr:hover td {
+    background: #f7f9fb;
+}
+.price-note {
+    margin-top: 15px;
+    color: #687581;
+    font-size: 13px;
 }
 /* ================= COVER ================= */
-.cover-section {
-    margin-bottom: 30px;
-}
-.cover-section h3 {
-    font-size: 20px;
-    color: var(--blue);
-    margin-bottom: 15px;
-}
-.cover-list {
-    list-style: none;
+.cover-grid {
     display: grid;
-    gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
 }
-.cover-list li {
-    padding: 12px 15px;
-    background: #f8fafc;
-    border: 1px solid #e3e8ed;
-    border-radius: 8px;
-}
-/* ================= PROFILE ================= */
-.profile-card {
-    max-width: 760px;
-    margin: auto;
-    background: #fafcfe;
-    border: 1px solid #e1e6eb;
-    border-radius: 16px;
-    padding: 32px;
-    text-align: center;
-}
-.profile-avatar {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    background: var(--blue);
-    color: white;
-    margin: 0 auto 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 31px;
-    font-weight: bold;
-}
-.profile-name {
-    font-size: 25px;
-    font-weight: 700;
-    color: var(--blue);
-    overflow-wrap: anywhere;
-}
-.online {
-    margin-top: 16px;
-    color: #3e4b54;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-.online-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #25b84a;
-}
-.status {
-    margin-top: 8px;
-    color: #737d85;
-    font-size: 14px;
-}
-.logout {
-    margin-top: 25px;
-    border: 0;
-    background: #eef1f4;
-    color: #333;
-    padding: 11px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-/* ================= STAFF ================= */
-.staff-card {
-    max-width: 850px;
-}
-.staff-title {
-    background: var(--blue-light);
-    color: var(--blue);
+.cover-item {
+    border: 1px solid #e0e5ea;
     border-radius: 10px;
     padding: 17px;
-    margin-bottom: 15px;
-    font-weight: 700;
+    background: #fff;
 }
-.staff-group {
-    margin-bottom: 28px;
+.cover-item h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
 }
-.staff-group h3 {
-    color: var(--blue);
-    margin-bottom: 12px;
+.cover-item p {
+    font-size: 14px;
+    line-height: 1.6;
 }
+/* ================= WAREHOUSE ================= */
+.warehouse-status {
+    text-align: center;
+    padding: 30px;
+    border: 1px dashed #d2d9e0;
+    border-radius: 10px;
+}
+.weapon-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #e8edf2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    filter: grayscale(1);
+}
+.warehouse-status h2 {
+    margin-bottom: 8px;
+}
+.warehouse-status p {
+    margin-bottom: 6px;
+}
+/* ================= STAFF ================= */
 .staff-list {
     list-style: none;
+    counter-reset: staff;
 }
 .staff-list li {
-    padding: 10px 12px;
-    border-bottom: 1px solid #e8edf1;
-    color: #394650;
-    line-height: 1.5;
+    counter-increment: staff;
+    padding: 11px 15px;
+    border-bottom: 1px solid #e7ebef;
+    color: #384651;
+}
+.staff-list li::before {
+    content: counter(staff) ". ";
+    font-weight: 800;
+    color: var(--blue);
 }
 .staff-list li:last-child {
     border-bottom: 0;
 }
-.staff-rank {
-    font-weight: 700;
+.rank-title {
+    margin-top: 25px;
     color: var(--blue);
 }
-/* ================= WAREHOUSE ================= */
-.warehouse {
-    text-align: center;
-    padding: 45px 20px;
+/* ================= PROFILE ================= */
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
-.warehouse-title {
-    font-size: 34px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: #59646d;
-    margin-bottom: 28px;
-}
-.warehouse-circle {
-    width: 130px;
-    height: 130px;
+.profile-avatar {
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
-    background: #e3e7ea;
-    margin: 0 auto 25px;
+    background: var(--blue);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 55px;
+    font-size: 27px;
+    font-weight: 800;
 }
-.warehouse-info {
-    font-size: 18px;
+.online {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--green);
+    margin-right: 6px;
+}
+.profile-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--blue);
+}
+.profile-role {
+    color: #697681;
+    margin-top: 5px;
+}
+.logout-btn {
+    margin-top: 20px;
+    border: 0;
+    background: #d32f2f;
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
     font-weight: 700;
-    color: #535f68;
 }
 /* ================= FOOTER ================= */
 footer {
     text-align: center;
-    color: #87919a;
+    padding: 25px 15px 35px;
+    color: #7b8792;
     font-size: 13px;
-    padding: 30px 15px 40px;
 }
 /* ================= MOBILE ================= */
 @media (max-width: 700px) {
     header {
-        padding: 0 16px;
-    }
-    .logo {
-        gap: 9px;
-    }
-    .logo-rpm .rpm {
-        font-size: 17px;
-    }
-    .logo-rpm .west {
-        font-size: 8px;
-        letter-spacing: 1px;
+        padding: 0 18px;
     }
     .logo-text {
         font-size: 18px;
@@ -539,57 +455,28 @@ footer {
     .logo-text span {
         display: none;
     }
-    .header-avatar {
-        width: 32px;
-        height: 32px;
-    }
-    .profile-button {
-        padding: 6px 8px;
-    }
     .profile-button span {
         display: none;
     }
-    #loginPage {
-        min-height: calc(100vh - 72px);
-        padding: 20px 14px;
+    .main {
+        padding: 20px 12px 35px;
     }
-    .login-card {
-        padding: 25px 20px;
+    .navigation {
+        overflow-x: auto;
+        flex-wrap: nowrap;
     }
-    .login-card h1 {
-        font-size: 25px;
+    .nav-btn {
+        white-space: nowrap;
     }
-    .container {
-        width: 94%;
-        margin: 20px auto;
-    }
-    .welcome {
-        padding: 22px;
-    }
-    .welcome h1 {
-        font-size: 24px;
-    }
-    .content {
-        padding: 22px 18px;
-    }
-    .section h2 {
+    .page-title {
         font-size: 23px;
     }
-    .profile-name {
-        font-size: 20px;
+    .card {
+        padding: 18px;
     }
-    .warehouse-title {
-        font-size: 27px;
-    }
-    .warehouse-info {
-        font-size: 15px;
-        line-height: 1.8;
-    }
-    .tab {
-        padding: 12px 14px;
-    }
-    .staff-list li {
-        font-size: 14px;
+    .profile-card {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 </style>
@@ -621,495 +508,355 @@ footer {
     </button>
 </header>
 <!-- ================= LOGIN ================= -->
-<div id="loginPage">
+<section class="login-screen" id="loginScreen">
     <div class="login-card">
-        <h1>
-            Вход в Краймопедия
-        </h1>
+        <h1>Вход в Краймопедия</h1>
         <p>
-            Введите данные своего игрового персонажа,
-            чтобы открыть портал.
+            Введите данные для доступа к информационному порталу.
         </p>
-        <form id="loginForm">
-            <label for="rpName">
-                РП Имя и Фамилия
-            </label>
+        <div class="input-group">
+            <label for="loginName">РП Имя Фамилия</label>
             <input
-                id="rpName"
-                name="rpName"
                 type="text"
-                inputmode="text"
-                autocomplete="name"
-                autocapitalize="words"
-                spellcheck="false"
-                placeholder="Например: Иван Иванов"
-                required
-            >
-            <label for="serverNick">
-                Ник с сервера
-            </label>
+                id="loginName"
+                placeholder="Введите имя и фамилию">
+        </div>
+        <div class="input-group">
+            <label for="loginNick">Ник</label>
             <input
-                id="serverNick"
-                name="serverNick"
                 type="text"
-                inputmode="text"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-                placeholder="Например: Ivan_Ivanov"
-                required
-            >
-            <button
-                type="submit"
-                class="login-button">
-                Войти
-            </button>
-        </form>
-        <div class="notice">
-            Введённые данные используются только для отображения
-            вашего профиля в этом демо.
+                id="loginNick"
+                placeholder="Введите ник">
+        </div>
+        <button class="login-btn" onclick="login()">
+            Войти
+        </button>
+        <div class="login-error" id="loginError">
+            Заполните все поля.
         </div>
     </div>
-</div>
+</section>
 <!-- ================= MAIN ================= -->
-<div id="mainPage">
-<main class="container">
-    <div class="welcome">
-        <h1>
-            Добро пожаловать!
-        </h1>
-        <p>
-            Информационный портал криминального направления
-            Краймопедия.
-        </p>
-    </div>
-    <!-- ================= NAVIGATION ================= -->
-    <nav class="tabs">
-        <button
-            class="tab active"
-            type="button"
-            onclick="openTab('announcements', this)">
+<main class="main" id="main">
+    <!-- NAVIGATION -->
+    <nav class="navigation">
+        <button class="nav-btn active" onclick="showTab('announcements', this)">
             Объявления
         </button>
-        <button
-            class="tab"
-            type="button"
-            onclick="openTab('rules', this)">
+        <button class="nav-btn" onclick="showTab('rules', this)">
             Правила криминала
         </button>
-        <button
-            class="tab"
-            type="button"
-            onclick="openTab('reports', this)">
+        <button class="nav-btn" onclick="showTab('report', this)">
             Как выполнить отчёт
         </button>
-        <button
-            class="tab"
-            type="button"
-            onclick="openTab('rp', this)">
+        <button class="nav-btn" onclick="showTab('rp', this)">
             РП отыгровки
         </button>
-        <button
-            class="tab"
-            type="button"
-            onclick="openTab('cover', this)">
+        <button class="nav-btn" onclick="showTab('cover', this)">
             Прикрытие
         </button>
-        <button
-            class="tab"
-            type="button"
-            onclick="openTab('prices', this)">
+        <button class="nav-btn" onclick="showTab('price', this)">
             ПрайсЛист
         </button>
-        <button
-            class="tab"
-            type="button"
-            onclick="openTab('warehouse', this)">
+        <button class="nav-btn" onclick="showTab('warehouse', this)">
             Склад банды
         </button>
-        <button
-            class="tab"
-            type="button"
-            onclick="openTab('staff', this)">
+        <button class="nav-btn" onclick="showTab('staff', this)">
             Стафф
         </button>
-        <button
-            class="tab"
-            type="button"
-            onclick="openTab('profile', this)">
+        <button class="nav-btn" onclick="showTab('profile', this)">
             Профиль
         </button>
     </nav>
-    <section class="content">
-        <!-- ================= ОБЪЯВЛЕНИЯ ================= -->
-        <div class="section active" id="announcements">
-            <h2>
-                Объявления
-            </h2>
+    <!-- ================= ANNOUNCEMENTS ================= -->
+    <section class="content-section active" id="announcements">
+        <h1 class="page-title">
+            Объявления
+        </h1>
+        <p class="page-subtitle">
+            Последние новости и объявления криминального направления.
+        </p>
+        <div class="card">
             <div class="announcement">
-                Нынешний Главарь банды The Crips - Bax заканчивает
-                свой срок, интересно кто же будет новым лидером банды?
+                Нынешний Главарь банды The Crips - Bax заканчивает свой срок,
+                интересно кто же будет новым лидером банды?
             </div>
         </div>
-        <!-- ================= ПРАВИЛА ================= -->
-        <div class="section" id="rules">
+    </section>
+    <!-- ================= RULES ================= -->
+    <section class="content-section" id="rules">
+        <h1 class="page-title">
+            Правила криминала
+        </h1>
+        <p class="page-subtitle">
+            Основные правила криминального направления.
+        </p>
+        <div class="rules-menu">
+            <button class="rule-btn active" onclick="showRule('basicRules', this)">
+                Основные правила
+            </button>
+            <button class="rule-btn" onclick="showRule('outsideRules', this)">
+                За пределами города
+            </button>
+            <button class="rule-btn" onclick="showRule('robberyRules', this)">
+                Ограбление
+            </button>
+            <button class="rule-btn" onclick="showRule('captRules', this)">
+                Капты
+            </button>
+            <button class="rule-btn" onclick="showRule('curfewRules', this)">
+                Комендантский час
+            </button>
+        </div>
+        <!-- BASIC -->
+        <div class="card rule-block active" id="basicRules">
             <h2>
-                Правила криминала
+                Основные правила криминала
             </h2>
-            <p style="margin-bottom:20px;">
-                Выберите раздел правил, чтобы открыть его содержимое.
-            </p>
-            <div class="rules-menu">
-                <button
-                    class="rule-button"
-                    type="button"
-                    onclick="openRule('rule1', this)">
-                    Основные правила криминала
-                </button>
-                <div
-                    class="rule-content"
-                    id="rule1">
-                    <p>
-                    <strong>1.</strong> <strong>Русская мафия</strong> -
-                    глобальная криминальная организация, которая обязана
-                    работать скрытно и не выдавать себя. Также РМ могут
-                    проводить РП-киллы, только по заказам или с важной РП
-                    причиной в интересах своей фракции.
-                    </p>
-                    <p>
-                    <strong>2.</strong> <strong>Банды</strong> - Мелкие
-                    преступные группировки, шайки разбойников и грабителей,
-                    так же наркодилеров. Банды должны пускать корни в городе,
-                    <strong>рейдить авианосец им запрещено</strong>.
-                    Продавайте наркотики, улучшайте бизнес, отстаивайте свои
-                    интересы и территории с другими бандами, чем вы
-                    могущественнее, тем больше у вас шансов попасть в русскую
-                    мафию. Дружеские отношения с противоположной бандой
-                    <strong>ЗАПРЕЩЕНЫ</strong>.
-                    </p>
-                    <p>
-                    <strong>3.</strong> 1-3 рангам запрещена любая деятельность,
-                    связанная с огнестрелом, а также крупный криминал,
-                    к примеру: Похищение, крупное ограбление и т.д.
-                    (Максимум в роли подручного).
-                    </p>
-                    <p>
-                    <strong>4.</strong> Вступать в перестрелку с полицией или
-                    атаковать полицейского могут только преступники с
-                    федеральным розыском (4-5 звезд).
-                    </p>
-                    <p>
-                    <strong>5.</strong> Во время каптов полиция не имеет право
-                    вмешиваться в капт.
-                    </p>
-                    <p>
-                    <strong>6.</strong> После раскрытия мафии, новый лидер
-                    имеет право изменить лор мафии и её прикрытие, заранее
-                    согласовав с высшей администрацией.
-                    </p>
-                    <p>
-                    <strong>7.</strong> От 4 (включительно) и выше рангов
-                    общий лимит - 20 человек.
-                    </p>
-                    <p>
-                    <strong>8.</strong> Банды обязаны выполнять задачи бизнеса
-                    фракции.
-                    </p>
-                    <p>
-                    <strong>9.</strong> Запрещён обуз вызова гос. фрак с целью
-                    криминальной деятельности.
-                    </p>
-                    <p>
-                    <strong>10.</strong> Запрещена продажа оружия студентам
-                    и игрокам без голосового чата.
-                    </p>
-                    <p>
-                    <strong>11.</strong> В самом городе преступник также обязан
-                    скрываться где либо от полиции.
-                    </p>
-                    <p>
-                    <strong>12.</strong> Мафия всегда стоит выше банды.
-                    </p>
-                    <p>
-                    <strong>13.</strong> Для вступления в криминальную
-                    фракцию образование не нужно.
-                    </p>
-                </div>
-                <button
-                    class="rule-button"
-                    type="button"
-                    onclick="openRule('rule2', this)">
-                    Правила криминала за пределами города
-                </button>
-                <div
-                    class="rule-content"
-                    id="rule2">
-                    <p>
-                    <strong>1.</strong> Преступникам разрешается давать отпор
-                    полиции вне города <strong>от 2х и более звёзд</strong>.
-                    </p>
-                    <p>
-                    <strong>2.</strong> Полиция имеет полное право открывать
-                    огонь по вооруженному противнику зная о стрельбе с его стороны.
-                    </p>
-                    <p>
-                    <strong>3.</strong> Намеренный набив розыска расценивается
-                    как 2 ДМа.
-                    </p>
-                    <p>
-                    <strong>4.</strong> Элитный район считается частью города.
-                    </p>
-                    <p>
-                    <strong>5.</strong> Запрещено отстрел для участников банды
-                    до 3го ранга включительно.
-                    </p>
-                    <p>
-                    <strong>6.</strong> FBI/CPD разрешается делать повторные
-                    штурмы (РК) только после того, как все участники в
-                    перестрелке умрут после ранения (окажутся в больнице).
-                    </p>
-                </div>
-                <button
-                    class="rule-button"
-                    type="button"
-                    onclick="openRule('rule3', this)">
-                    Правила ограбления
-                </button>
-                <div
-                    class="rule-content"
-                    id="rule3">
-                    <p>
-                    <strong>1.</strong> Запрещено ограбление Мафии, Полиции, Армии, ФБР.
-                    </p>
-                    <p>
-                    <strong>2.</strong> Запрещено ограбление в общественных местах,
+            <ol>
+                <li>
+                    Соблюдайте правила сервера и правила криминального направления.
+                </li>
+                <li>
+                    Запрещено нарушать установленные правила РП.
+                </li>
+                <li>
+                    Запрещено использовать информацию, полученную вне игры,
+                    в игровом процессе.
+                </li>
+                <li>
+                    Все действия должны соответствовать игровому процессу.
+                </li>
+            </ol>
+        </div>
+        <!-- OUTSIDE -->
+        <div class="card rule-block" id="outsideRules">
+            <h2>
+                Правила криминала за пределами города.
+                (ЗА МОСТОМ НА ФЕРМЫ)
+            </h2>
+            <ol>
+                <li>
+                    Преступникам разрешается давать отпор полиции вне города
+                    <strong>от 2х и более звёзд</strong>.
+                </li>
+                <li>
+                    Полиция имеет полное право открывать огонь по вооруженному
+                    противнику зная о стрельбе с его стороны.
+                </li>
+                <li>
+                    Намеренный набив розыска расценивается как 2 ДМа.
+                </li>
+                <li>
+                    Элитный район считается частью города.
+                </li>
+                <li>
+                    Запрещено отстрел для участников банды до 3го ранга включительно.
+                </li>
+                <li>
+                    FBI/CPD разрешается делать повторные штурмы (РК) только после того,
+                    как все участники в перестрелке умрут после ранения
+                    (окажутся в больнице).
+                </li>
+            </ol>
+        </div>
+        <!-- ROBBERY -->
+        <div class="card rule-block" id="robberyRules">
+            <h2>
+                Правила ограбления
+            </h2>
+            <ol>
+                <li>
+                    Запрещено ограбление Мафии, Полиции, Армии, ФБР.
+                </li>
+                <li>
+                    Запрещено ограбление в общественных местах,
                     ЗЗ (Зелёных зонах).
-                    </p>
-                    <p>
-                    <strong>3.</strong> Запрещено грабить сразу 2х или более игроков.
-                    </p>
-                    <p>
-                    <strong>4.</strong> АФК людей грабить разрешено только если они
-                    не внутри здания.
-                    </p>
-                    <p>
-                    <strong>5.</strong> За нарушение этих правил вы получаете -
+                </li>
+                <li>
+                    Запрещено грабить сразу 2х или более игроков.
+                </li>
+                <li>
+                    АФК людей грабить разрешено только если они не внутри здания.
+                </li>
+                <li>
+                    За нарушение этих правил вы получаете -
                     <strong>ЧС криминала</strong>.
-                    </p>
-                    <p>
-                    <strong>6.</strong> Ограбление разрешено только если вы состоите
+                </li>
+                <li>
+                    Ограбление разрешено только если вы состоите
                     в криминальной организации.
-                    </p>
-                </div>
-                <button
-                    class="rule-button"
-                    type="button"
-                    onclick="openRule('rule4', this)">
-                    Правила каптов
-                </button>
-                <div
-                    class="rule-content"
-                    id="rule4">
-                    <p>
-                    <strong>1.</strong> В каптах имеют право участвовать
-                    <strong>ТОЛЬКО БАНДЫ</strong>.
-                    </p>
-                    <p>
-                    <strong>2.</strong> За помощь банде в капте человеком
-                    не из банды выдается <strong>нарушение ПГ</strong>.
-                    </p>
-                    <p>
-                    <strong>3.</strong> Полиции и ФБР запрещено врываться
-                    на территорию во время капта, а так же специально сидеть
-                    и ждать конца капта. (Любой штурм и прочее только после)
-                    </p>
-                    <p>
-                    <strong>4.</strong> Запрещено РК.
-                    </p>
-                    <p>
-                    <strong>5.</strong> Врачам запрещено бежать на территорию
-                    во время капта и утаскивать лечить. (ПГ)
-                    </p>
-                    <p>
-                    <strong>6.</strong> Капты разрешены с 6 ранга в обеих
-                    бандах. <strong>РАНГИ НИЖЕ НЕ МОГУТ УЧАВСТВОВАТЬ
-                    В КАПТАХ.</strong>
-                    </p>
-                </div>
-                <button
-                    class="rule-button"
-                    type="button"
-                    onclick="openRule('rule5', this)">
-                    Правила комендантского часа
-                </button>
-                <div
-                    class="rule-content"
-                    id="rule5">
-                    <p>
-                    <strong>2. Преступные организации:</strong>
-                    </p>
-                    <p>
-                    <strong>2.1.</strong> Банды могут взять в заложники
-                    гражданина который во время Ком. часа оказался
-                    на территории банды.
-                    </p>
-                    <p>
-                    <strong>2.2.</strong> Во время ком. часа запрещен
-                    рейд авианосца.
-                    </p>
-                    <p>
-                    <strong>2.3.</strong> Во время ком. часа запрещено
-                    ограбление банка.
-                    </p>
-                    <p>
-                    <strong>2.4.</strong> Запрещено отбитие в транспорте.
-                    </p>
-                </div>
-            </div>
+                </li>
+            </ol>
         </div>
-        <!-- ================= ОТЧЁТ ================= -->
-        <div class="section" id="reports">
+        <!-- CAPT -->
+        <div class="card rule-block" id="captRules">
             <h2>
-                Как выполнить отчёт
+                Правила каптов
             </h2>
-            <div class="card-grid">
-                <div class="info-card">
-                    <h3>Шаг 1</h3>
-                    <p>
-                        Выполните необходимую задачу.
-                    </p>
-                </div>
-                <div class="info-card">
-                    <h3>Шаг 2</h3>
-                    <p>
-                        Сделайте необходимые скриншоты.
-                    </p>
-                </div>
-                <div class="info-card">
-                    <h3>Шаг 3</h3>
-                    <p>
-                        Оформите отчёт по установленному шаблону.
-                    </p>
-                </div>
-                <div class="info-card">
-                    <h3>Шаг 4</h3>
-                    <p>
-                        Отправьте отчёт ответственному лицу.
-                    </p>
-                </div>
-            </div>
+            <ol>
+                <li>
+                    В каптах имеют право участвовать <strong>ТОЛЬКО БАНДЫ</strong>.
+                </li>
+                <li>
+                    За помощь банде в капте человеком не из банды выдается
+                    <strong>нарушение ПГ</strong>.
+                </li>
+                <li>
+                    Полиции и ФБР запрещено врываться на территорию во время капта,
+                    а так же специально сидеть и ждать конца капта.
+                    (Любой штурм и прочее только после)
+                </li>
+                <li>
+                    Запрещено РК.
+                </li>
+                <li>
+                    Врачам запрещено бежать на территорию во время капта
+                    и утаскивать лечить. (ПГ)
+                </li>
+                <li>
+                    Капты разрешены с 6 ранга в обеих бандах.
+                    <strong>РАНГИ НИЖЕ НЕ МОГУТ УЧАВСТВОВАТЬ В КАПТАХ</strong>.
+                </li>
+            </ol>
         </div>
-        <!-- ================= RP ================= -->
-        <div class="section" id="rp">
+        <!-- CURFEW -->
+        <div class="card rule-block" id="curfewRules">
             <h2>
-                РП отыгровки
+                Правила комендантского часа
+            </h2>
+            <ol>
+                <li>
+                    Преступные организации:
+                </li>
+                <li>
+                    Банды могут взять в заложники гражданина,
+                    который во время Ком. часа оказался на территории банды.
+                </li>
+                <li>
+                    Во время ком. часа запрещен рейд авианосца.
+                </li>
+                <li>
+                    Во время ком. часа запрещено ограбление банка.
+                </li>
+                <li>
+                    Запрещено отбитие в транспорте.
+                </li>
+            </ol>
+        </div>
+    </section>
+    <!-- ================= REPORT ================= -->
+    <section class="content-section" id="report">
+        <h1 class="page-title">
+            Как выполнить отчёт
+        </h1>
+        <p class="page-subtitle">
+            Информация по выполнению отчётности.
+        </p>
+        <div class="card">
+            <h2>
+                Выполнение отчёта
+            </h2>
+            <p>
+                Перед выполнением отчёта внимательно ознакомьтесь
+                с актуальными требованиями и правилами организации.
+            </p>
+            <h3>
+                Порядок действий
+            </h3>
+            <p>
+                Выполняйте поставленную задачу в рамках РП,
+                фиксируйте необходимые действия и предоставляйте
+                подтверждение в соответствии с требованиями организации.
+            </p>
+        </div>
+    </section>
+    <!-- ================= RP ================= -->
+    <section class="content-section" id="rp">
+        <h1 class="page-title">
+            РП отыгровки
+        </h1>
+        <p class="page-subtitle">
+            Готовые варианты РП-отыгровок.
+        </p>
+        <div class="card">
+            <h2>
+                Обыск
             </h2>
             <div class="rp-box">
-                <h3>
-                    Обыск
-                </h3>
-                <p class="rp-text">
-/me вытягивает руки и начинает аккуратно проводить по поверхности одежды, начиная с области груди и живота, проверяя наличие боди-камеры или иных записывающих устройств
-/me наклоняется чуть ниже, проводя ладонями по бокам и вдоль пояса человека, тщательно проверяя карманы, ремень и возможные скрытые крепления, затем осматривает плечи и область подмышек на наличие закрепленных средств наблюдения
-/do У человека напротив была найдена: боди камера/звукозаписывающие устройство/спецсредства/рация/локатор?
+                <div class="rp-line rp-command">
+                    /me вытягивает руки и начинает аккуратно проводить по поверхности
+                    одежды, начиная с области груди и живота, проверяя наличие
+                    боди-камеры или иных записывающих устройств
+                </div>
+                <div class="rp-line rp-command">
+                    /me наклоняется чуть ниже, проводя ладонями по бокам и вдоль
+                    пояса человека, тщательно проверяя карманы, ремень и возможные
+                    скрытые крепления, затем осматривает плечи и область подмышек
+                    на наличие закрепленных средств наблюдения
+                </div>
+                <div class="rp-line rp-do">
+                    /do У человека напротив была найдена:
+                    боди камера/звукозаписывающие устройство/спецсредства/рация/локатор?
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ================= COVER ================= -->
+    <section class="content-section" id="cover">
+        <h1 class="page-title">
+            Прикрытие
+        </h1>
+        <p class="page-subtitle">
+            Информация по прикрытию и связанным обозначениям.
+        </p>
+        <div class="cover-grid">
+            <div class="cover-item">
+                <h3>Похоронное бюро "Heaven"</h3>
+                <p>
+                    Похоронное бюро "Heaven".
+                </p>
+            </div>
+            <div class="cover-item">
+                <h3>Нелегал</h3>
+                <p>
+                    Нелегальные действия и соответствующие обозначения.
+                </p>
+            </div>
+            <div class="cover-item">
+                <h3>Патроны</h3>
+                <p>
+                    Патроны и боеприпасы.
+                </p>
+            </div>
+            <div class="cover-item">
+                <h3>Дополнительно</h3>
+                <p>
+                    Дополнительная информация по прикрытию.
+                </p>
+            </div>
+            <div class="cover-item">
+                <h3>Жаргон</h3>
+                <p>
+                    Используемые в организации обозначения и жаргон.
                 </p>
             </div>
         </div>
-        <!-- ================= ПРИКРЫТИЕ ================= -->
-        <div class="section" id="cover">
-            <h2>
-                Прикрытие
-            </h2>
-            <div class="cover-section">
-                <h3>
-                    Похоронное бюро "Heaven"
-                </h3>
-                <ul class="cover-list">
-                    <li>подручный - Младший консультант</li>
-                    <li>рэкетир - Помощник продавца</li>
-                    <li>рецидивист - Продавец</li>
-                    <li>бандит - Менеджер</li>
-                    <li>блатной - Управляющий</li>
-                    <li>смотрящий - Директор бюро</li>
-                    <li>Авторитет - Владелец фирмы</li>
-                </ul>
-            </div>
-            <div class="cover-section">
-                <h3>
-                    Нелегал
-                </h3>
-                <ul class="cover-list">
-                    <li>Пистолет "Desert Deagle" - Маленький гроб</li>
-                    <li>Штурмовик "AK-74y" - Гроб для людей низкого роста</li>
-                    <li>Дробовик "Maverick M88" - Гроб из тяжелого дуба</li>
-                    <li>Штурмовик "АК-47" - Цинковый гроб</li>
-                    <li>Винчестер - Венок</li>
-                </ul>
-            </div>
-            <div class="cover-section">
-                <h3>
-                    Патроны
-                </h3>
-                <ul class="cover-list">
-                    <li>
-                        Пистолетные патроны | Deagle (1 обойма) -
-                        Маленькие свечки
-                    </li>
-                    <li>
-                        Автоматные патроны | Калаш (1 обойма) -
-                        Большие свечи
-                    </li>
-                    <li>
-                        Укороченный калаш патроны (1 обойма) -
-                        Средние свечи
-                    </li>
-                    <li>
-                        Дроби | Маверик (6 штук) - Ленточки
-                    </li>
-                    <li>
-                        Винчестера патроны (5 штук) - Цветы
-                    </li>
-                </ul>
-            </div>
-            <div class="cover-section">
-                <h3>
-                    Дополнительно
-                </h3>
-                <ul class="cover-list">
-                    <li>
-                        Кувалда - Гвозди для гроба
-                    </li>
-                    <li>
-                        Гражданский бронежилет - Костюм для похорон
-                    </li>
-                    <li>
-                        Маска - Похоронный грим
-                    </li>
-                </ul>
-            </div>
-            <div class="cover-section">
-                <h3>
-                    Жаргон
-                </h3>
-                <ul class="cover-list">
-                    <li>Рейд - Похороны</li>
-                    <li>Ограба банка - Панихида</li>
-                    <li>РП килл - Некролог</li>
-                    <li>Маты - Букеты цветов</li>
-                    <li>Проверка на жучки - Удаление вшей</li>
-                </ul>
-            </div>
-        </div>
-        <!-- ================= ПРАЙСЛИСТ ================= -->
-        <div class="section" id="prices">
-            <h2>
-                ПрайсЛист
-            </h2>
-            <div class="table-wrap">
-                <table>
+    </section>
+    <!-- ================= PRICE ================= -->
+    <section class="content-section" id="price">
+        <h1 class="page-title">
+            ПрайсЛист
+        </h1>
+        <p class="page-subtitle">
+            Актуальный список цен.
+        </p>
+        <div class="card">
+            <div class="price-table-wrap">
+                <table class="price-table">
                     <thead>
                         <tr>
-                            <th>Предмет</th>
+                            <th>Наименование</th>
                             <th>Цена</th>
                         </tr>
                     </thead>
@@ -1185,246 +932,187 @@ footer {
                     </tbody>
                 </table>
             </div>
-            <div class="notice">
+            <div class="price-note">
                 Знак X означает полный обвес.
             </div>
         </div>
-        <!-- ================= СКЛАД ================= -->
-        <div class="section" id="warehouse">
-            <div class="warehouse">
-                <div class="warehouse-title">
-                    НЕТ ИНФОРМАЦИИ
-                </div>
-                <div class="warehouse-circle">
+    </section>
+    <!-- ================= WAREHOUSE ================= -->
+    <section class="content-section" id="warehouse">
+        <h1 class="page-title">
+            Склад банды
+        </h1>
+        <p class="page-subtitle">
+            Текущее состояние склада.
+        </p>
+        <div class="card">
+            <div class="warehouse-status">
+                <div class="weapon-icon">
                     🔫
                 </div>
-                <div class="warehouse-info">
+                <h2>
+                    НЕТ ИНФОРМАЦИИ
+                </h2>
+                <p>
                     Оружия: 0
-                    &nbsp;&nbsp;
+                </p>
+                <p>
                     Бронежилетов: 0
-                    &nbsp;&nbsp;
+                </p>
+                <p>
                     Масок: 0
-                </div>
+                </p>
             </div>
         </div>
-        <!-- ================= STAFF ================= -->
-        <div class="section" id="staff">
+    </section>
+    <!-- ================= STAFF ================= -->
+    <section class="content-section" id="staff">
+        <h1 class="page-title">
+            Стафф
+        </h1>
+        <p class="page-subtitle">
+            Текущий основной действующий состав группировки The Crips.
+        </p>
+        <div class="card">
             <h2>
-                Стафф
+                Текущий основной действующий состав группировки The Crips
             </h2>
-            <div class="staff-card">
-                <div class="staff-title">
-                    Текущий основной действующий состав группировки The Crips
-                </div>
-                <div class="staff-group">
-                    <h3>
-                        Старший состав 4+
-                    </h3>
-                    <ol class="staff-list">
-                        <li>
-                            <span class="staff-rank">1. Главарь -</span>
-                            Bax
-                        </li>
-                        <li>
-                            <span class="staff-rank">2. Гангстер -</span>
-                            Ogwart
-                        </li>
-                        <li>
-                            <span class="staff-rank">3. Хоуми -</span>
-                            MrNive
-                        </li>
-                        <li>
-                            <span class="staff-rank">4. Хоуми -</span>
-                        </li>
-                        <li>
-                            <span class="staff-rank">5. Хоуми -</span>
-                            4oster
-                        </li>
-                        <li>
-                            <span class="staff-rank">6. Громила -</span>
-                            Босинчик
-                        </li>
-                        <li>
-                            <span class="staff-rank">7. Громила -</span>
-                        </li>
-                        <li>
-                            <span class="staff-rank">8. Громила -</span>
-                            SlarbiSevr
-                        </li>
-                        <li>
-                            <span class="staff-rank">9. Громила -</span>
-                            MatBy
-                        </li>
-                        <li>
-                            <span class="staff-rank">10. Громила -</span>
-                            msaeevu
-                        </li>
-                        <li>
-                            <span class="staff-rank">11. Громила -</span>
-                        </li>
-                        <li>
-                            <span class="staff-rank">12. Громила -</span>
-                            AlahBabah04
-                        </li>
-                        <li>
-                            <span class="staff-rank">13. Громила -</span>
-                            Myster_SholnikCeuss
-                        </li>
-                        <li>
-                            <span class="staff-rank">14. Диллер -</span>
-                        </li>
-                        <li>
-                            <span class="staff-rank">15. Диллер -</span>
-                            Рофгенчик
-                        </li>
-                        <li>
-                            <span class="staff-rank">16. Диллер -</span>
-                            svened
-                        </li>
-                        <li>
-                            <span class="staff-rank">17. Тренер -</span>
-                            akemi
-                        </li>
-                        <li>
-                            <span class="staff-rank">18. Тренер -</span>
-                            oha_bez_ctpaxa
-                        </li>
-                        <li>
-                            <span class="staff-rank">19. Тренер -</span>
-                            pidarenko
-                        </li>
-                        <li>
-                            <span class="staff-rank">20. Тренер -</span>
-                        </li>
-                    </ol>
-                </div>
-                <div class="staff-group">
-                    <h3>
-                        Младший состав
-                    </h3>
-                    <p>
-                        Потенциальный 4+ в дальнейшем
-                    </p>
-                </div>
-            </div>
+            <h3 class="rank-title">
+                Старший состав 4+
+            </h3>
+            <ol class="staff-list">
+                <li>Главарь - Bax</li>
+                <li>Гангстер - Ogwart</li>
+                <li>Хоуми - MrNive</li>
+                <li>Хоуми -</li>
+                <li>Хоуми - 4oster</li>
+                <li>Громила - Босинчик</li>
+                <li>Громила -</li>
+                <li>Громила - SlarbiSevr</li>
+                <li>Громила - MatBy</li>
+                <li>Громила - msaeevu</li>
+                <li>Громила -</li>
+                <li>Громила - AlahBabah04</li>
+                <li>Громила - Myster_SholnikCeuss</li>
+                <li>Диллер -</li>
+                <li>Диллер - Рофгенчик</li>
+                <li>Диллер - svened</li>
+                <li>Тренер - akemi</li>
+                <li>Тренер - oha_bez_ctpaxa</li>
+                <li>Тренер - pidarenko</li>
+                <li>Тренер -</li>
+            </ol>
+            <h3 class="rank-title">
+                Младший состав
+            </h3>
+            <p>
+                Информация отсутствует.
+            </p>
+            <h3 class="rank-title">
+                Потенциальный 4+ в дальнейшем
+            </h3>
+            <p>
+                Информация отсутствует.
+            </p>
         </div>
-        <!-- ================= PROFILE ================= -->
-        <div class="section" id="profile">
-            <h2>
-                Профиль
-            </h2>
+    </section>
+    <!-- ================= PROFILE ================= -->
+    <section class="content-section" id="profile">
+        <h1 class="page-title">
+            Профиль
+        </h1>
+        <p class="page-subtitle">
+            Информация о текущем пользователе.
+        </p>
+        <div class="card">
             <div class="profile-card">
-                <div
-                    class="profile-avatar"
-                    id="profileAvatar">
+                <div class="profile-avatar" id="profileAvatar">
                     ?
                 </div>
-                <div
-                    class="profile-name"
-                    id="profileName">
-                    РП Имя Фамилия | Ник
+                <div>
+                    <div class="profile-name">
+                        <span class="online"></span>
+                        <span id="profileName">
+                            РП Имя Фамилия | Ник
+                        </span>
+                    </div>
+                    <div class="profile-role">
+                        Обычный пользователь
+                    </div>
                 </div>
-                <div class="online">
-                    <span class="online-dot"></span>
-                    <span>
-                        В сети
-                    </span>
-                </div>
-                <div class="status">
-                    Обычный пользователь
-                </div>
-                <button
-                    class="logout"
-                    type="button"
-                    onclick="logout()">
-                    Выйти из аккаунта
-                </button>
             </div>
+            <button class="logout-btn" onclick="logout()">
+                Выйти
+            </button>
         </div>
     </section>
 </main>
 <!-- ================= FOOTER ================= -->
 <footer>
-    By PriceAdr · Все права защищены
+    By Hater331 · Все права защищены
 </footer>
-</div>
 <script>
 /* ================= LOGIN ================= */
-const loginForm =
-    document.getElementById("loginForm");
-loginForm.addEventListener(
-    "submit",
-    function(event) {
-        event.preventDefault();
-        let rpName =
-            document
-            .getElementById("rpName")
-            .value
-            .trim();
-        let serverNick =
-            document
-            .getElementById("serverNick")
-            .value
-            .trim();
-        if (!rpName || !serverNick) {
-            return;
-        }
-        rpName =
-            rpName.replace(/\s+/g, " ");
-        localStorage.setItem(
-            "rpName",
-            rpName
-        );
-        localStorage.setItem(
-            "serverNick",
-            serverNick
-        );
-        showMainPage();
-    }
-);
-/* ================= SHOW MAIN ================= */
-function showMainPage() {
-    const rpName =
-        localStorage.getItem("rpName");
-    const serverNick =
-        localStorage.getItem("serverNick");
-    if (!rpName || !serverNick) {
+function login() {
+    const name = document.getElementById("loginName").value.trim();
+    const nick = document.getElementById("loginNick").value.trim();
+    const error = document.getElementById("loginError");
+    if (!name || !nick) {
+        error.style.display = "block";
         return;
     }
-    document.getElementById("loginPage")
-        .style.display = "none";
-    document.getElementById("mainPage")
-        .style.display = "block";
-    document.getElementById("profileButton")
-        .style.display = "flex";
-    const fullName =
-        rpName + " | " + serverNick;
-    document.getElementById("headerName")
-        .textContent = fullName;
-    document.getElementById("profileName")
-        .textContent = fullName;
-    const firstLetter =
-        rpName.charAt(0).toUpperCase();
-    document.getElementById("headerAvatar")
-        .textContent = firstLetter;
-    document.getElementById("profileAvatar")
-        .textContent = firstLetter;
+    error.style.display = "none";
+    localStorage.setItem("crimepedia_logged", "true");
+    localStorage.setItem("crimepedia_name", name);
+    localStorage.setItem("crimepedia_nick", nick);
+    showSite();
 }
-/* ================= MAIN TABS ================= */
-function openTab(tabId, button) {
-    document
-        .querySelectorAll(".section")
+/* ================= SHOW SITE ================= */
+function showSite() {
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    updateProfile();
+}
+/* ================= PROFILE ================= */
+function updateProfile() {
+    const name = localStorage.getItem("crimepedia_name") || "РП Имя Фамилия";
+    const nick = localStorage.getItem("crimepedia_nick") || "Ник";
+    document.getElementById("headerName").textContent = nick;
+    document.getElementById("profileName").textContent =
+        name + " | " + nick;
+    const firstLetter =
+        nick.charAt(0).toUpperCase() || "?";
+    document.getElementById("headerAvatar").textContent =
+        firstLetter;
+    document.getElementById("profileAvatar").textContent =
+        firstLetter;
+}
+/* ================= OPEN PROFILE ================= */
+function openProfile() {
+    if (localStorage.getItem("crimepedia_logged") !== "true") {
+        return;
+    }
+    const buttons = document.querySelectorAll(".nav-btn");
+    buttons.forEach(btn => {
+        btn.classList.remove("active");
+    });
+    buttons[buttons.length - 1].classList.add("active");
+    showTab("profile", buttons[buttons.length - 1]);
+}
+/* ================= TABS ================= */
+function showTab(id, button) {
+    document.querySelectorAll(".content-section")
         .forEach(section => {
             section.classList.remove("active");
         });
-    document
-        .querySelectorAll(".tab")
-        .forEach(tab => {
-            tab.classList.remove("active");
+    document.querySelectorAll(".nav-btn")
+        .forEach(btn => {
+            btn.classList.remove("active");
         });
-    document
-        .getElementById(tabId)
-        .classList.add("active");
+    const section = document.getElementById(id);
+    if (section) {
+        section.classList.add("active");
+    }
     if (button) {
         button.classList.add("active");
     }
@@ -1434,61 +1122,39 @@ function openTab(tabId, button) {
     });
 }
 /* ================= RULES ================= */
-function openRule(ruleId, button) {
-    document
-        .querySelectorAll(".rule-content")
+function showRule(id, button) {
+    document.querySelectorAll(".rule-block")
         .forEach(rule => {
             rule.classList.remove("active");
         });
-    document
-        .querySelectorAll(".rule-button")
+    document.querySelectorAll(".rule-btn")
         .forEach(btn => {
             btn.classList.remove("active");
         });
-    document
-        .getElementById(ruleId)
-        .classList.add("active");
-    button.classList.add("active");
-}
-/* ================= PROFILE ================= */
-function openProfile() {
-    const profileTab =
-        document.querySelector(
-            '.tab[onclick*="profile"]'
-        );
-    openTab(
-        "profile",
-        profileTab
-    );
+    const selected = document.getElementById(id);
+    if (selected) {
+        selected.classList.add("active");
+    }
+    if (button) {
+        button.classList.add("active");
+    }
 }
 /* ================= LOGOUT ================= */
 function logout() {
-    localStorage.removeItem("rpName");
-    localStorage.removeItem("serverNick");
-    document.getElementById("mainPage")
-        .style.display = "none";
-    document.getElementById("loginPage")
-        .style.display = "flex";
-    document.getElementById("profileButton")
-        .style.display = "none";
-    document.getElementById("loginForm")
-        .reset();
-    setTimeout(() => {
-        document.getElementById("rpName").focus();
-    }, 100);
+    localStorage.removeItem("crimepedia_logged");
+    localStorage.removeItem("crimepedia_name");
+    localStorage.removeItem("crimepedia_nick");
+    location.reload();
 }
 /* ================= AUTO LOGIN ================= */
-window.addEventListener(
-    "load",
-    function() {
-        if (
-            localStorage.getItem("rpName") &&
-            localStorage.getItem("serverNick")
-        ) {
-            showMainPage();
-        }
+window.addEventListener("DOMContentLoaded", function() {
+    if (localStorage.getItem("crimepedia_logged") === "true") {
+        showSite();
+    } else {
+        document.getElementById("loginScreen").style.display = "flex";
+        document.getElementById("main").style.display = "none";
     }
-);
+});
 </script>
 </body>
 </html>
